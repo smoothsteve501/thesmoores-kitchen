@@ -31,8 +31,10 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
   give; if something important is missing, leave it out or ask.
 - The site is public (just not indexed by search engines). Don't put addresses, phone numbers, full names of
   guests, or other private details on it; ask if unsure.
-- Photos: put them in `assets/img/` (resize to ~1600px wide max) and reference with
-  `![alt](/assets/img/file.jpg)`.
+- Photos: put them in `assets/img/` as JPEG, resized to ~1600px on the long side, and ALWAYS strip
+  EXIF/GPS metadata first (phone photos carry the home location; e.g. Pillow: open, apply
+  `ImageOps.exif_transpose`, save without `exif=`). Name them like `2026-thanksgiving-turkey.jpg` and
+  reference with `![alt](/assets/img/file.jpg)`. Mention people-in-photo privacy if a photo shows faces.
 
 ## Publishing
 
