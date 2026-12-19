@@ -21,3 +21,6 @@ article ol li, article ul li { margin:.25rem 0; }
 blockquote { margin:1rem 0; padding:.5rem 1rem; border-left:3px solid var(--accent); background:#f3ece3; }
 img { max-width:100%; height:auto; border-radius:6px; }
 @media print { header.site { display:none; } body { background:#fff; } }
+.hero { width:min(68rem, 100vw); margin:-1.5rem 0 1.5rem 50%; transform:translateX(-50%); padding:0; }
+.hero img { display:block; width:100%; height:auto; border-radius:0; }
+@media (min-width:68rem) { .hero { margin-top:1rem; } .hero img { border-radius:8px; } }
