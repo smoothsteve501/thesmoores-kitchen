@@ -8,6 +8,11 @@ source: Alton Brown's aged eggnog (the original version), ×4
 tags: [rum, bourbon, cognac, make-ahead, gifts]
 holidays: [thanksgiving, christmas]
 added: 2026-12-19
+photos_2025:
+  - file: /assets/img/egg-nog/2025-labeled-bottles.jpg
+    caption: 2025 bottles with their stickers
+  - file: /assets/img/egg-nog/2025-aging-in-fridge.jpg
+    caption: Aging in the fridge
 ---
 
 ## Ingredients
@@ -62,6 +67,8 @@ added: 2026-12-19
 ### 2025
 - **Bourbon:** MMRC6 + Old Fitz 7 · **Cognac:** Ducee · **Rum:** Diplomatico (less than ideal)
 - If we wanted to stretch the recipe, I bet we could add a bottle of BT bourbon cream to get more yield.
+
+{% include gallery.html photos=page.photos_2025 %}
 
 ### 2026
 - I added the bourbon cream and it seemed to mellow out the booze. That and using WSR, I think, helped.
