@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="home">
+  <p class="lede">{{ site.description }}</p>
+
+  <h2>Latest notes</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="list">{% for p in site.posts limit:5 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="date">{{ p.date | date: "%b %-d, %Y" }}</span></li>{% endfor %}</ul>
+  {% else %}<p class="empty">No notes yet.</p>{% endif %}
+
+  <h2>Recipes</h2>
+  {% assign recent = site.recipes | sort: "added" | reverse %}
+  {% if recent.size > 0 %}
+  <ul class="list">{% for r in recent limit:8 %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  <p><a href="{{ '/recipes/' | relative_url }}">All recipes →</a></p>
+  {% else %}<p class="empty">No recipes yet.</p>{% endif %}
+
+  <h2>Holidays</h2>
+  {% assign hols = site.holidays | sort: "date" | reverse %}
+  {% if hols.size > 0 %}
+  <ul class="list">{% for h in hols limit:6 %}<li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>{% endfor %}</ul>
+  {% else %}<p class="empty">No holiday menus yet.</p>{% endif %}
+</section>

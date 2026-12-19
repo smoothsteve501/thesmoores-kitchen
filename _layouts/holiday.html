@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="holiday">
+  <h1>{{ page.title }}</h1>
+  {% if page.date %}<p class="date">{{ page.date | date: "%B %-d, %Y" }}</p>{% endif %}
+  {% if page.recipes.size > 0 %}
+  <h2>Menu</h2>
+  <ul class="menu">
+    {% for slug in page.recipes %}
+      {% assign r = site.recipes | where: "slug", slug | first %}
+      <li>{% if r %}<a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ slug }}{% endif %}</li>
+    {% endfor %}
+    {% for item in page.other_dishes %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {{ content }}
+</article>

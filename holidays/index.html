@@ -1,0 +1,12 @@
+---
+layout: default
+title: Holidays
+---
+<h1>Holiday menus</h1>
+{% assign hols = site.holidays | sort: "date" | reverse %}
+{% if hols.size == 0 %}<p class="empty">No holiday menus yet.</p>{% endif %}
+{% for h in hols %}
+  {% assign y = h.date | date: "%Y" %}
+  {% if y != last_y %}<h2>{{ y }}</h2>{% assign last_y = y %}{% endif %}
+  <p><a href="{{ h.url | relative_url }}">{{ h.title }}</a></p>
+{% endfor %}

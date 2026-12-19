@@ -1,0 +1,17 @@
+---
+layout: default
+title: Recipes
+---
+<h1>Recipes</h1>
+{% assign all = site.recipes | sort_natural: "title" %}
+{% if all.size == 0 %}<p class="empty">No recipes yet.</p>{% endif %}
+{% assign cats = all | map: "category" | compact | uniq | sort_natural %}
+{% for c in cats %}
+  <h2>{{ c }}</h2>
+  <ul class="list">{% for r in all %}{% if r.category == c %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endif %}{% endfor %}</ul>
+{% endfor %}
+{% assign uncat = all | where_exp: "r", "r.category == nil" %}
+{% if uncat.size > 0 %}
+  {% if cats.size > 0 %}<h2>Other</h2>{% endif %}
+  <ul class="list">{% for r in uncat %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+{% endif %}

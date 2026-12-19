@@ -1,0 +1,33 @@
+title: The Smoores Kitchen
+description: Recipes, cooking notes and holiday menus.
+url: "https://thesmoores.com"
+baseurl: ""
+timezone: America/New_York
+
+markdown: kramdown
+permalink: /notes/:year/:month/:day/:title/
+
+collections:
+  recipes:
+    output: true
+    permalink: /recipes/:name/
+  holidays:
+    output: true
+    permalink: /holidays/:name/
+
+defaults:
+  - scope: { path: "", type: recipes }
+    values: { layout: recipe }
+  - scope: { path: "", type: holidays }
+    values: { layout: holiday }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - templates/
