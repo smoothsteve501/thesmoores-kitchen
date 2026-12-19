@@ -15,7 +15,9 @@ added: 2026-12-19
 - ½ cup sugar
 - ¼ cup table salt or fine kosher salt
 - 2 tablespoons Worcestershire sauce
+- Juice of 1 lemon
 
 ## Instructions
 
-1. Place all ingredients in a bowl and whisk until the salt is dissolved.
+1. Place all ingredients except the lemon juice in a pot and warm, whisking, until the salt and sugar are dissolved.
+2. Remove from the heat and stir in the juice of 1 lemon to finish.
