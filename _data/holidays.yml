@@ -1,0 +1,27 @@
+# Holidays in calendar order. `slug` is the folder name in _holidays/ and the page in holidays/.
+- slug: new-years-day
+  name: New Year's Day
+- slug: valentines-day
+  name: Valentine's Day
+- slug: st-patricks-day
+  name: St. Patrick's Day
+- slug: easter
+  name: Easter
+- slug: mothers-day
+  name: Mother's Day
+- slug: memorial-day
+  name: Memorial Day
+- slug: fathers-day
+  name: Father's Day
+- slug: fourth-of-july
+  name: Fourth of July
+- slug: labor-day
+  name: Labor Day
+- slug: halloween
+  name: Halloween
+- slug: thanksgiving
+  name: Thanksgiving
+- slug: christmas
+  name: Christmas
+- slug: new-years-eve
+  name: New Year's Eve

@@ -1,18 +1,24 @@
 ---
 layout: default
 ---
+{% assign parts = page.path | split: "/" %}
+{% assign slug = parts[1] %}
+{% assign yr = parts | last | remove: ".md" %}
+{% capture hname %}{% include holiday-name.html slug=slug %}{% endcapture %}
 <article class="holiday">
-  <h1>{{ page.title }}</h1>
-  {% if page.date %}<p class="date">{{ page.date | date: "%B %-d, %Y" }}</p>{% endif %}
-  {% if page.recipes.size > 0 %}
+  <p class="crumbs"><a href="{{ '/holidays/' | relative_url }}">Holidays</a> › <a href="{{ '/holidays/' | append: slug | append: '/' | relative_url }}">{{ hname }}</a></p>
+  <h1>{{ hname }} {{ yr }}</h1>
+  {% if page.date and page.show_date != false %}<p class="date">{{ page.date | date: "%A, %B %-d, %Y" }}</p>{% endif %}
+  {% if page.recipes.size > 0 or page.other_dishes.size > 0 %}
   <h2>Menu</h2>
   <ul class="menu">
-    {% for slug in page.recipes %}
-      {% assign r = site.recipes | where: "slug", slug | first %}
-      <li>{% if r %}<a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ slug }}{% endif %}</li>
+    {% for s in page.recipes %}
+      {% assign r = site.recipes | where: "slug", s | first %}
+      <li>{% if r %}<a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ s }}{% endif %}</li>
     {% endfor %}
     {% for item in page.other_dishes %}<li>{{ item }}</li>{% endfor %}
   </ul>
   {% endif %}
   {{ content }}
+  {% include gallery.html photos=page.photos %}
 </article>

@@ -1,0 +1,1 @@
+{%- assign hn = site.data.holidays | where: "slug", include.slug | first -%}{%- if hn -%}{{ hn.name }}{%- else -%}{{ include.slug }}{%- endif -%}

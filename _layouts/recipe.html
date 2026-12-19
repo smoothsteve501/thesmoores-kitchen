@@ -15,6 +15,6 @@ layout: default
   {% assign used = site.holidays | where_exp: "h", "h.recipes contains page.slug" %}
   {% if used.size > 0 %}
   <h2>Made for</h2>
-  <ul>{% assign used = used | sort: "date" | reverse %}{% for h in used %}<li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>{% endfor %}</ul>
+  <ul>{% assign used = used | sort: "date" | reverse %}{% for h in used %}{% assign parts = h.path | split: "/" %}{% assign hs = parts[1] %}<li><a href="{{ h.url | relative_url }}">{% include holiday-name.html slug=hs %} {{ parts | last | remove: ".md" }}</a></li>{% endfor %}</ul>
   {% endif %}
 </article>

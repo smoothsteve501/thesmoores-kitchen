@@ -1,0 +1,11 @@
+{% if include.photos.size > 0 %}
+<div class="gallery">
+  {% for ph in include.photos %}
+    {% if ph.file %}{% assign f = ph.file %}{% assign cap = ph.caption %}{% else %}{% assign f = ph %}{% assign cap = nil %}{% endif %}
+    <figure>
+      <a href="{{ f | relative_url }}"><img src="{{ f | relative_url }}" alt="{{ cap | default: '' | escape }}" loading="lazy"></a>
+      {% if cap %}<figcaption>{{ cap }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+</div>
+{% endif %}

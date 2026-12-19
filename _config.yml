@@ -5,6 +5,7 @@ baseurl: ""
 timezone: America/New_York
 
 markdown: kramdown
+future: true   # publish holiday pages dated ahead (e.g. planning a menu)
 permalink: /notes/:year/:month/:day/:title/
 
 collections:
@@ -13,7 +14,7 @@ collections:
     permalink: /recipes/:name/
   holidays:
     output: true
-    permalink: /holidays/:name/
+    permalink: /holidays/:path/
 
 defaults:
   - scope: { path: "", type: recipes }

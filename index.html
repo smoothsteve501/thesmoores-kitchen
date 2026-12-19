@@ -21,6 +21,7 @@ layout: default
   <h2>Holidays</h2>
   {% assign hols = site.holidays | sort: "date" | reverse %}
   {% if hols.size > 0 %}
-  <ul class="list">{% for h in hols limit:6 %}<li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>{% endfor %}</ul>
-  {% else %}<p class="empty">No holiday menus yet.</p>{% endif %}
+  <ul class="list">{% for h in hols limit:6 %}{% assign parts = h.path | split: "/" %}{% assign hs = parts[1] %}<li><a href="{{ h.url | relative_url }}">{% include holiday-name.html slug=hs %} {{ parts | last | remove: ".md" }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  <p><a href="{{ '/holidays/' | relative_url }}">All holidays →</a></p>
 </section>

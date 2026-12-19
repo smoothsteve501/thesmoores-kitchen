@@ -2,11 +2,14 @@
 layout: default
 title: Holidays
 ---
-<h1>Holiday menus</h1>
-{% assign hols = site.holidays | sort: "date" | reverse %}
-{% if hols.size == 0 %}<p class="empty">No holiday menus yet.</p>{% endif %}
-{% for h in hols %}
-  {% assign y = h.date | date: "%Y" %}
-  {% if y != last_y %}<h2>{{ y }}</h2>{% assign last_y = y %}{% endif %}
-  <p><a href="{{ h.url | relative_url }}">{{ h.title }}</a></p>
+<h1>Holidays</h1>
+{% for h in site.data.holidays %}
+  {% capture prefix %}_holidays/{{ h.slug }}/{% endcapture %}
+  {% assign years = site.holidays | where_exp: "d", "d.path contains prefix" | sort: "path" %}
+  <section class="hol">
+    <h2><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}">{{ h.name }}</a></h2>
+    {% if years.size > 0 %}
+      <ul class="years">{% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}<li><a href="{{ y.url | relative_url }}">{{ yr }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </section>
 {% endfor %}

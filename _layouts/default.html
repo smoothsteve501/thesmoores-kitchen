@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {%- if page.collection == "holidays" -%}{%- assign tp = page.path | split: "/" -%}{%- assign hs = tp[1] -%}{%- capture ptitle %}{% include holiday-name.html slug=hs %} {{ tp | last | remove: ".md" }}{% endcapture -%}
+  {%- elsif page.layout == "holiday-hub" -%}{%- capture ptitle %}{% include holiday-name.html slug=page.holiday %}{% endcapture -%}
+  {%- else -%}{%- assign ptitle = page.title -%}{%- endif %}
+  <title>{% if ptitle and ptitle != "" %}{{ ptitle | strip }} · {% endif %}{{ site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>

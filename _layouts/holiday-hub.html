@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% assign slug = page.holiday %}
+{% capture hname %}{% include holiday-name.html slug=slug %}{% endcapture %}
+{% capture prefix %}_holidays/{{ slug }}/{% endcapture %}
+{% assign years = site.holidays | where_exp: "d", "d.path contains prefix" | sort: "path" %}
+<article class="holiday-hub">
+  <p class="crumbs"><a href="{{ '/holidays/' | relative_url }}">Holidays</a></p>
+  <h1>{{ hname }}</h1>
+
+  <h2>Recipes &amp; Musings</h2>
+  {% assign musing = content | strip %}
+  {% if musing != "" %}{{ content }}{% endif %}
+
+  {% assign keys = "|" %}
+  {% for y in years %}{% for s in y.recipes %}{% assign keys = keys | append: s | append: "|" %}{% endfor %}{% endfor %}
+  {% assign hrecipes = "" | split: "" %}
+  {% for r in site.recipes %}
+    {% capture k %}|{{ r.slug }}|{% endcapture %}
+    {% if keys contains k or r.holidays contains slug %}{% assign hrecipes = hrecipes | push: r %}{% endif %}
+  {% endfor %}
+  {% if hrecipes.size > 0 %}
+    <ul class="list">{% assign hrecipes = hrecipes | sort_natural: "title" %}{% for r in hrecipes %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  {% elsif musing == "" %}
+    <p class="empty">Nothing here yet.</p>
+  {% endif %}
+
+  <h2>Time Capsule</h2>
+  {% if years.size > 0 %}
+    <ul class="years">{% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}<li><a href="{{ y.url | relative_url }}">{{ yr }}</a></li>{% endfor %}</ul>
+  {% else %}
+    <p class="empty">No years yet.</p>
+  {% endif %}
+</article>
