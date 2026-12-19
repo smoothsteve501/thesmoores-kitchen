@@ -31,8 +31,9 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
 
 - Before adding a recipe, check `_recipes/` for an existing one (same dish, different wording). If it
   exists, add a dated bullet under `## Notes` or adjust it instead of making a duplicate.
-- "I made X tonight / for dinner": add a note in `_posts/` dated today; if X has a recipe, link it and add a
-  dated line to that recipe's Notes. If the owner gives a recipe and there isn't one, create it.
+- "I made X tonight / for dinner": add a dated line to that recipe's Notes (the owner removed the Notes
+  section from the menu and homepage, so don't create `_posts/` entries unless asked). If the owner gives a
+  recipe and there isn't one, create it.
 - Holiday logs: one file per holiday per year. Create recipe pages for dishes they gave recipes for;
   list the rest under `other_dishes`. General thoughts about a holiday that aren't tied to one year go
   in that holiday's Recipes & Musings (`holidays/<slug>.md`).
