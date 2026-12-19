@@ -13,6 +13,9 @@ photos_2025:
     caption: 2025 bottles with their stickers
   - file: /assets/img/egg-nog/2025-aging-in-fridge.jpg
     caption: Aging in the fridge
+photos_2026:
+  - file: /assets/img/egg-nog/2026-bottle.jpg
+    caption: 2026, with the new label
 ---
 
 ## Ingredients
@@ -21,7 +24,7 @@ photos_2025:
 - 750 ml Jamaican rum
 - 750 ml wheated bourbon
 - 750 ml cognac
-- *Optional:* 1 bottle BT bourbon cream (added in 2026: mellows the booze and stretches the yield)
+- *Optional:* 1 bottle Buffalo Trace Bourbon Cream (added in 2026: mellows the booze and stretches the yield)
 
 ### Dairy
 - ½ gallon whole milk
@@ -38,7 +41,7 @@ photos_2025:
 ## Procedure
 
 1. Separate the eggs and store the whites for another application.
-2. Beat the yolks with the sugar and nutmeg in a large mixing bowl until the mixture lightens in color and falls off the whisk in a solid ribbon. **Don't use a hand mixer**; it makes it too frothy.
+2. Beat the yolks with the sugar and nutmeg in a large mixing bowl until the mixture lightens in color and falls off the whisk in a solid ribbon. **Don't use a hand mixer**; it makes it too frothy. I typically use a standard steel whisk, but an immersion blender is what Alton Brown uses.
 3. Combine the dairy, booze and salt in a second bowl or pitcher, then slowly beat it into the egg mixture.
 4. Move to a large glass jar (or a couple of smaller ones) and store in the fridge for a minimum of 2 weeks. A month would be better, and 2 better still. In fact, there's nothing that says you couldn't age it a year, but I've just never been able to wait that long. And yes, you can also drink it right away.
 5. Serve in mugs or cups topped with a little extra nutmeg grated on top.
@@ -71,7 +74,11 @@ photos_2025:
 {% include gallery.html photos=page.photos_2025 %}
 
 ### 2026
+- **Bourbon:** Weller Special Reserve · **Cognac:** Hennessy · **Rum:** Dos Maderas (10 year) · **Plus:** Buffalo Trace Bourbon Cream
+- I left out the maple syrup because I was out.
 - I added the bourbon cream and it seemed to mellow out the booze. That and using WSR, I think, helped.
 - Because I was waiting on stickers, I used the SV container to vat the egg nog for 2 weeks. It worked well, but I need that for Thanksgiving, and the fridge needs space for turkeys. Uncle Frank held the bottles for a month in his fridge.
 - Oddly, it only produced 13 bottles, plus a 375 ml, a 200 ml mini and one glass.
 - I referenced the Alton Brown recipe this year, but he's updated it since this original recipe. I kept it OG.
+
+{% include gallery.html photos=page.photos_2026 %}
