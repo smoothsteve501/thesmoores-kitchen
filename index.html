@@ -6,11 +6,6 @@ layout: default
 <section class="home">
   <p class="lede">{{ site.description }}</p>
 
-  <h2>Latest notes</h2>
-  {% if site.posts.size > 0 %}
-  <ul class="list">{% for p in site.posts limit:5 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="date">{{ p.date | date: "%b %-d, %Y" }}</span></li>{% endfor %}</ul>
-  {% else %}<p class="empty">No notes yet.</p>{% endif %}
-
   <h2>Recipes</h2>
   {% assign recent = site.recipes | sort: "added" | reverse %}
   {% if recent.size > 0 %}
