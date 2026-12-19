@@ -6,8 +6,10 @@ layout: default
   {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
   <ul class="meta">
     {% if page.servings %}<li><strong>Serves</strong> {{ page.servings }}</li>{% endif %}
+    {% if page.yield %}<li><strong>Makes</strong> {{ page.yield }}</li>{% endif %}
     {% if page.prep_time %}<li><strong>Prep</strong> {{ page.prep_time }}</li>{% endif %}
     {% if page.cook_time %}<li><strong>Cook</strong> {{ page.cook_time }}</li>{% endif %}
+    {% if page.aging %}<li><strong>Age</strong> {{ page.aging }}</li>{% endif %}
     {% if page.source %}<li><strong>From</strong> {{ page.source }}</li>{% endif %}
   </ul>
   {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
