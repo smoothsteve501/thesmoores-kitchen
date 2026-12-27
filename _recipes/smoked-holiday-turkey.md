@@ -73,7 +73,6 @@ photos:
 ## Tips
 
 - **Air drying:** 2 days uncovered in the fridge after brining made the skin 10x better (Thanksgiving 2026). It is super annoying taking up room in the fridge, though.
-
 - **Breast temperature:** the original directions pull the turkey at 155°F in the breast.
 - **Injection amount:** this is the full batch from [Bacon Wrapped Turkey Breast](/recipes/bacon-wrapped-turkey-breast/), which was written for a 4 lb breast.
 - **Skin getting too dark?** Tent it loosely with foil.
