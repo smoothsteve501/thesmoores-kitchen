@@ -19,7 +19,7 @@ tags: [cookies, chocolate chip, oats, coconut, pecans]
 - 1½ cups light brown sugar
 - 3 eggs
 - 1 tablespoon vanilla extract
-- 3 cups semisweet chocolate chips
+- 3 cups semisweet chocolate chips (see note)
 - 3 cups rolled oats
 - 2 cups sweetened coconut flakes
 - 2 cups chopped pecans
@@ -36,4 +36,4 @@ tags: [cookies, chocolate chip, oats, coconut, pecans]
 
 ## Notes
 
-- **Chocolate chips:** the only thing I've been doing differently the past few years is doing 4 oz milk chocolate chips and 4 oz mini semisweet chips.
+- **Chocolate chips:** the only thing I've been doing differently the past few years is using 1 bag of milk chocolate chips and 1 bag of mini semisweet chips instead. It's actually a bit more than 3 cups.
