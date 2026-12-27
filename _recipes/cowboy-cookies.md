@@ -36,4 +36,4 @@ tags: [cookies, chocolate chip, oats, coconut, pecans]
 
 ## Notes
 
-- **Chocolate chips:** the only thing I've been doing differently the past few years is using 1 bag of milk chocolate chips and 1 bag of mini semisweet chips instead. It's actually a bit more than 3 cups.
+- **Chocolate chips:** the only thing I've been doing differently the past few years is using 1 bag of milk chocolate chips and 1 bag of mini semisweet chips instead. The bags I use are 11.5 oz of Ghirardelli, so it's actually a bit more than 3 cups.
