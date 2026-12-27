@@ -1,0 +1,14 @@
+{%- comment -%}
+  Sets for the holiday `include.slug`: hyears (its year files), hn (number of recipes), hshow (true when it has
+  recipes, a year, or text in holidays/<slug>.md). Lists only show holidays where hshow is true.
+{%- endcomment -%}
+{%- capture hprefix %}_holidays/{{ include.slug }}/{% endcapture -%}
+{%- assign hyears = site.holidays | where_exp: "d", "d.path contains hprefix" | sort: "path" -%}
+{%- assign hkeys = "|" -%}
+{%- for y in hyears -%}{%- for s in y.recipes -%}{%- assign hkeys = hkeys | append: s | append: "|" -%}{%- endfor -%}{%- endfor -%}
+{%- assign hn = 0 -%}
+{%- for r in site.recipes -%}{%- capture k %}|{{ r.slug }}|{% endcapture -%}{%- if hkeys contains k or r.holidays contains include.slug -%}{%- assign hn = hn | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign hpage = site.pages | where: "holiday", include.slug | first -%}
+{%- assign hmusing = hpage.content | strip -%}
+{%- assign hshow = false -%}
+{%- if hn > 0 or hyears.size > 0 or hmusing != "" -%}{%- assign hshow = true -%}{%- endif -%}

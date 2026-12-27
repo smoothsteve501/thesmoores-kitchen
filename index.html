@@ -69,10 +69,12 @@ main_class: home
   </section>
   {% endif %}
 
+  {% capture hchips %}{% for h in site.data.holidays %}{% include holiday-stats.html slug=h.slug %}{% if hshow %}<li><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}" data-holiday="{{ h.slug }}">{{ h.name }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% assign hchips = hchips | strip %}
+  {% if hchips != "" %}
   <section class="block">
     <h2>Holidays</h2>
-    <ul class="chips">
-      {% for h in site.data.holidays %}<li><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}" data-holiday="{{ h.slug }}">{{ h.name }}</a></li>{% endfor %}
-    </ul>
+    <ul class="chips">{{ hchips }}</ul>
   </section>
+  {% endif %}
 </div>

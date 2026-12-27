@@ -16,6 +16,9 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
 - A recipe's file name (without `.md`) is its slug. Holidays and notes link to recipes by listing slugs in
   `recipes: [...]`; recipe pages then show "Made for" automatically.
 - Dishes on a holiday menu that have no recipe page go in `other_dishes`.
+- The Holidays page and the home page only list a holiday once it has something in it: a year file, a recipe
+  with `holidays: [<slug>]`, or text in `holidays/<slug>.md` (worked out in `_includes/holiday-stats.html`).
+  Empty holidays still exist at their address; they are just not listed.
 - Holidays are listed in calendar order in `_data/holidays.yml` (slug + display name). Adding a holiday =
   add it there AND create `holidays/<slug>.md` (copy an existing one, change `holiday:` and `permalink:`).
 - Each holiday page (`/holidays/<slug>/`) shows **Recipes & Musings** (the body of `holidays/<slug>.md`,
@@ -81,6 +84,7 @@ install` from PowerShell, not Git Bash. Preview design changes this way before p
 - Fonts (Google Fonts, linked in `_layouts/default.html`): Fraunces for headings, Figtree for text, Caveat for
   handwritten "from ..." names only.
 - `assets/site.js` adds the extras: ingredient tick-boxes, Print / Share / Keep screen on, the photo viewer,
-  and the "next holiday" badge (dates are worked out per holiday slug, so add a rule there for a new holiday).
+  and the "next holiday" badge, shown when a listed holiday is within six weeks (dates are worked out per
+  holiday slug, so add a rule there for a new holiday).
 - `_data/holidays.yml` has a `when:` line per holiday, shown under its name.
 - No emoji or icons as decoration. Keep pages readable with JavaScript off.

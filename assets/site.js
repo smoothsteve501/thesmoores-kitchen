@@ -181,7 +181,7 @@
       var days = Math.round((when - today) / 86400000);
       if (days < bestDays) { bestDays = days; best = el; }
     });
-    if (best) {
+    if (best && bestDays <= 42) {             // only when it is within six weeks
       var note = document.createElement('span');
       note.className = 'soon';
       note.textContent = bestDays === 0 ? 'Today' : bestDays === 1 ? 'Tomorrow' : 'In ' + bestDays + ' days';
