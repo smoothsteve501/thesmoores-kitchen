@@ -1,4 +1,4 @@
 {%- assign r = include.r -%}
 {%- assign ing = r.content | split: 'id="instructions"' | first | split: 'id="procedure"' | first | append: '>' | strip_html -%}
 {%- capture hay %}{{ r.title }} {{ r.category }} {{ r.tags | join: " " }} {{ r.source | strip_html }} {{ r.description }} {{ ing }}{% endcapture -%}
-<li data-search="{{ hay | strip_newlines | downcase | escape_once }}"><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+<li data-search="{{ hay | normalize_whitespace | downcase | escape_once }}"><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>

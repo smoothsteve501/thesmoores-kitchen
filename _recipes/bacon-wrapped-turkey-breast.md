@@ -8,6 +8,8 @@ source: '<a href="https://howtobbqright.com/2016/11/15/bacon-wrapped-turkey-brea
 tags: [turkey, bacon, smoked, injection]
 added: 2026-12-27
 photos:
+  - file: /assets/img/bacon-wrapped-turkey-breast/bacon-weave-before-smoking.jpg
+    caption: The bacon weave, ready for the smoker
   - file: /assets/img/bacon-wrapped-turkey-breast/on-the-smoker.jpg
     caption: On the smoker
   - file: /assets/img/bacon-wrapped-turkey-breast/two-finished-breasts.jpg
