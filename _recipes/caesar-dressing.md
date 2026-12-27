@@ -14,6 +14,7 @@ added: 2026-12-27
 - 4 tablespoons lemon juice
 - 2 teaspoons Worcestershire sauce
 - 4 teaspoons Dijon mustard ("heavy" teaspoons)
+- ⅔ cup Parmesan cheese
 - Freshly ground (coarse) black pepper
 
 ## Instructions
