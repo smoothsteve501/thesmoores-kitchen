@@ -7,9 +7,9 @@ layout: default
   <p class="lede">{{ site.description }}</p>
 
   <h2>Recipes</h2>
-  {% assign recent = site.recipes | sort: "added" | reverse %}
+  {% assign recent = site.recipes | sort: "added" | reverse | slice: 0, 8 | sort_natural: "title" %}
   {% if recent.size > 0 %}
-  <ul class="list">{% for r in recent limit:8 %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  <ul class="list">{% for r in recent %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
   <p><a href="{{ '/recipes/' | relative_url }}">All recipes →</a></p>
   {% else %}<p class="empty">No recipes yet.</p>{% endif %}
 
