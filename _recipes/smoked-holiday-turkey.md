@@ -9,6 +9,15 @@ source: '<a href="https://www.atbbq.com/blogs/recipes/how-to-make-smoked-holiday
 tags: [turkey, smoked, injection]
 holidays: [thanksgiving]
 added: 2026-12-27
+photos:
+  - file: /assets/img/smoked-holiday-turkey/finished-on-the-rack.jpg
+    caption: Finished turkey
+  - file: /assets/img/smoked-holiday-turkey/ready-for-the-smoker.jpg
+    caption: Two turkeys on their vegetables, ready for the smoker
+  - file: /assets/img/smoked-holiday-turkey/four-on-the-smoker.jpg
+    caption: Four turkeys on the smoker
+  - file: /assets/img/smoked-holiday-turkey/on-the-table.jpg
+    caption: On the table
 ---
 
 ## Ingredients
@@ -66,3 +75,7 @@ added: 2026-12-27
 - **Breast temperature:** the original directions pull the turkey at 155°F in the breast.
 - **Injection amount:** this is the full batch from [Bacon Wrapped Turkey Breast](/recipes/bacon-wrapped-turkey-breast/), which was written for a 4 lb breast.
 - **Skin getting too dark?** Tent it loosely with foil.
+
+## Photos
+
+{% include gallery.html photos=page.photos %}
