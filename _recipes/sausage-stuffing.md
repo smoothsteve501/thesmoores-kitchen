@@ -8,6 +8,9 @@ yield: 3 loaf pans
 cook_time: At least 2 hours
 tags: [stuffing, sausage]
 holidays: [thanksgiving]
+photos:
+  - file: /assets/img/sausage-stuffing/thanksgiving-spread.jpg
+    caption: Thanksgiving spread, with the stuffing on the yellow plate
 ---
 
 ## Ingredients
@@ -23,3 +26,7 @@ holidays: [thanksgiving]
 1. Leave the bread open to the air for at least 24 hours.
 2. Mix everything together and form into 3 loaf pans.
 3. Bake at 350°F for at least 2 hours.
+
+## Photos
+
+{% include gallery.html photos=page.photos %}
