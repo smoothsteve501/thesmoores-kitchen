@@ -13,7 +13,7 @@ tags: [spinach, cheese]
 - 2–3 cups cottage cheese
 - 1 tablespoon Parmesan cheese
 - 8 oz mozzarella cheese, or a combination of regular cheeses, plus more for the top
-- Pepper
+- 1 teaspoon pepper
 - 1 teaspoon basil
 
 ## Instructions
