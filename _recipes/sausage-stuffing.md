@@ -1,6 +1,8 @@
 ---
 title: Sausage Stuffing
 category: Sides
+source: Nana
+family: true
 added: 2026-12-27
 yield: 3 loaf pans
 cook_time: At least 2 hours

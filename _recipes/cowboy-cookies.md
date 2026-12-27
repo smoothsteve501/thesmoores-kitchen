@@ -1,6 +1,8 @@
 ---
 title: Cowboy Cookies
 category: Desserts
+source: Nana
+family: true
 added: 2026-12-27
 yield: 3 dozen
 cook_time: 17–19 min
