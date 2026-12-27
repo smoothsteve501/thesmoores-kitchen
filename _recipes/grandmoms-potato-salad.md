@@ -2,7 +2,7 @@
 title: Grandmom's Potato Salad
 category: Sides
 added: 2026-12-27
-source: Grandmom
+source: Grandmom Joyce
 family: true
 tags: [potatoes, salad]
 ---
