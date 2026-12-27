@@ -17,4 +17,4 @@ added: 2026-12-27
 
 ## Instructions
 
-1. Mix everything together.
+1. Blend all of the ingredients together using a blender.
