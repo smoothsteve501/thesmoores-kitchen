@@ -43,7 +43,7 @@ photos:
 - Carrots
 - Cabbage
 - Drippings from 1 sous vide bag
-- Pickling spice and AP rub, as needed
+- Pickling spice and [AP rub](/recipes/ap-rub/), as needed
 
 ### Vegetables, option 2: crock pot
 
@@ -53,7 +53,7 @@ photos:
 - Cabbage
 - 1 stick of butter
 - 1 can of beer
-- AP rub
+- [AP rub](/recipes/ap-rub/)
 
 ## Instructions
 
