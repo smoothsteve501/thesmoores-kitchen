@@ -4,7 +4,7 @@ category: Mains
 added: 2026-12-27
 description: "Jumbo shells stuffed with spinach, ricotta, Asiago and pancetta, baked in an Asiago cream sauce."
 cook_time: About 25 minutes in the oven
-source: Adapted from Giada De Laurentiis
+source: Giada De Laurentiis, adapted
 tags: [pasta, spinach, pancetta, asiago]
 holidays: [christmas]
 ---

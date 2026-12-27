@@ -1,27 +1,41 @@
 # Holidays in calendar order. `slug` is the folder name in _holidays/ and the page in holidays/.
+# `when` is shown under the name. The "next holiday" badge is worked out in assets/site.js by slug.
 - slug: new-years-day
   name: New Year's Day
+  when: January 1
 - slug: valentines-day
   name: Valentine's Day
+  when: February 14
 - slug: st-patricks-day
   name: St. Patrick's Day
+  when: March 17
 - slug: easter
   name: Easter
+  when: A Sunday in March or April
 - slug: mothers-day
   name: Mother's Day
+  when: Second Sunday of May
 - slug: memorial-day
   name: Memorial Day
+  when: Last Monday of May
 - slug: fathers-day
   name: Father's Day
+  when: Third Sunday of June
 - slug: fourth-of-july
   name: Fourth of July
+  when: July 4
 - slug: labor-day
   name: Labor Day
+  when: First Monday of September
 - slug: halloween
   name: Halloween
+  when: October 31
 - slug: thanksgiving
   name: Thanksgiving
+  when: Fourth Thursday of November
 - slug: christmas
   name: Christmas
+  when: December 25
 - slug: new-years-eve
   name: New Year's Eve
+  when: December 31

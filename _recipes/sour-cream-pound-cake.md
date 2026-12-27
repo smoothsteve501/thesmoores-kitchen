@@ -3,6 +3,7 @@ title: Sour Cream Pound Cake
 category: Desserts
 added: 2026-12-27
 source: Nay Nay
+family: true
 prep_time: About 45 minutes
 cook_time: About 1½ hours*
 tags: [cake, sour cream, lemon, vanilla]

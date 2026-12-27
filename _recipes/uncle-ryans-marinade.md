@@ -4,6 +4,7 @@ category: Sauces & Dressings
 added: 2026-12-27
 description: For beef, steak or London broil.
 source: Uncle Ryan
+family: true
 tags: [marinade, beef, steak]
 ---
 

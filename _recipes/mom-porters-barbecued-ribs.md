@@ -3,6 +3,7 @@ title: Mom Porter's Barbecued Ribs
 category: BBQ
 added: 2026-12-27
 source: Mom Porter
+family: true
 tags: [ribs, pressure cooker]
 ---
 

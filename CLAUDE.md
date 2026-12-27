@@ -27,7 +27,15 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
 - `category` groups the Recipes page. Reuse existing categories (check `_recipes/`) before inventing one.
 - The Recipes page has a search bar (`assets/recipe-search.js`). It covers title, category, tags, source,
   description and everything above the `## Instructions` heading, so keep that heading name in recipes.
-- Set `added:` to today's date on new recipes (the home page shows the 8 newest, in alphabetical order).
+- Set `added:` to today's date on new recipes. The home page lists every recipe A to Z.
+- `family: true` marks a recipe handed down by a family member or friend (`source:` is then just their name,
+  e.g. `Mom Porter`). It shows "from Mom Porter" in handwriting, lists the recipe under "From family and
+  friends" on the home page, and adds "More from Mom Porter" to the recipe page. Leave it off for cookbooks,
+  websites and chefs.
+- A recipe's lead photo is `cover:` if set, otherwise the first entry in `photos:`. It appears beside the title,
+  on the recipe's cards, under "In pictures" on the home page, and as the preview image when a link is texted.
+- Recipe pages put `## Ingredients` on an index card beside the next section (`## Instructions`), with any
+  later sections (`## Tips`, `## Notes`, `## Photos`) full width below. Keep Ingredients as the first heading.
 
 ## How to handle requests
 
@@ -59,4 +67,20 @@ Commit to `main` with a short message ("Add beef chili recipe", "Log Christmas 2
 GitHub Pages rebuilds in about a minute. Don't change `CNAME`, `robots.txt`, or the `noindex` meta tag
 in `_layouts/default.html`.
 
-To preview locally: `bundle exec jekyll build` (or `jekyll build` with the github-pages gem installed).
+To preview locally (Windows, Ruby is at `C:\Ruby33-x64`): the full `github-pages` gem does not install on
+this machine, so use a Gemfile outside the repo with `jekyll 3.10.0`, `kramdown 2.4.0`, `kramdown-parser-gfm
+1.1.0`, `liquid 4.0.4`, `webrick`, `tzinfo ~> 1.2` and `tzinfo-data` (the versions GitHub Pages runs), then
+`bundle exec jekyll build -s <repo> -d <out>` and serve `<out>` with `python -m http.server`. Run `bundle
+install` from PowerShell, not Git Bash. Preview design changes this way before pushing.
+
+## Design
+
+- Look: an ink-black masthead and footer (from the night skyline photo on the home page) around cool white
+  paper. Recipes sit on ruled index cards: a red rule on top, blue ruled lines between ingredients. Gold is
+  used only on black. All colours and fonts are tokens at the top of `assets/style.css`, with a dark-mode set.
+- Fonts (Google Fonts, linked in `_layouts/default.html`): Fraunces for headings, Figtree for text, Caveat for
+  handwritten "from ..." names only.
+- `assets/site.js` adds the extras: ingredient tick-boxes, Print / Share / Keep screen on, the photo viewer,
+  and the "next holiday" badge (dates are worked out per holiday slug, so add a rule there for a new holiday).
+- `_data/holidays.yml` has a `when:` line per holiday, shown under its name.
+- No emoji or icons as decoration. Keep pages readable with JavaScript off.

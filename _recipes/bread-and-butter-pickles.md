@@ -4,6 +4,7 @@ category: Sides
 added: 2026-12-27
 description: "Also known as Pop's Pickles and Linda's Rotator Cuff Pickles. Generations of memories."
 source: Mom Porter
+family: true
 tags: [pickles, cucumbers]
 ---
 

@@ -1,22 +1,74 @@
 ---
 layout: default
 ---
+{%- assign secs = content | split: '<h2 ' -%}
+{%- assign two = false -%}
+{%- if secs.size > 2 and secs[1] contains 'id="ingredients"' -%}{%- assign two = true -%}{%- endif -%}
+{%- assign lead = nil -%}{%- assign leadcap = "" -%}
+{%- if page.cover -%}{%- assign lead = page.cover -%}
+{%- elsif page.photos.size > 0 -%}{%- assign p0 = page.photos | first -%}{%- if p0.file -%}{%- assign lead = p0.file -%}{%- assign leadcap = p0.caption -%}{%- else -%}{%- assign lead = p0 -%}{%- endif -%}{%- endif %}
 <article class="recipe">
-  <h1>{{ page.title }}</h1>
-  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
-  <ul class="meta">
-    {% if page.servings %}<li><strong>Serves</strong> {{ page.servings }}</li>{% endif %}
-    {% if page.yield %}<li><strong>Makes</strong> {{ page.yield }}</li>{% endif %}
-    {% if page.prep_time %}<li><strong>Prep</strong> {{ page.prep_time }}</li>{% endif %}
-    {% if page.cook_time %}<li><strong>Cook</strong> {{ page.cook_time }}</li>{% endif %}
-    {% if page.aging %}<li><strong>Age</strong> {{ page.aging }}</li>{% endif %}
-    {% if page.source %}<li><strong>From</strong> {{ page.source }}</li>{% endif %}
-  </ul>
-  {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
-  {{ content }}
+  <header class="recipe-head{% if lead %} has-photo{% endif %}">
+    <div class="recipe-intro">
+      <p class="crumbs"><a href="{{ '/recipes/' | relative_url }}">Recipes</a>{% if page.category %} › <a href="{{ '/recipes/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a>{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+      {% if page.source %}<p class="from{% if page.family %} hand{% endif %}">From {{ page.source }}</p>{% endif %}
+      {% if page.servings or page.yield or page.prep_time or page.cook_time or page.aging %}
+      <dl class="facts">
+        {% if page.servings %}<div><dt>Serves</dt><dd>{{ page.servings }}</dd></div>{% endif %}
+        {% if page.yield %}<div><dt>Makes</dt><dd>{{ page.yield }}</dd></div>{% endif %}
+        {% if page.prep_time %}<div><dt>Prep</dt><dd>{{ page.prep_time }}</dd></div>{% endif %}
+        {% if page.cook_time %}<div><dt>Cook</dt><dd>{{ page.cook_time }}</dd></div>{% endif %}
+        {% if page.aging %}<div><dt>Age</dt><dd>{{ page.aging }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+      {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+      <div class="actions" hidden>
+        <button type="button" class="btn" id="act-print">Print</button>
+        <button type="button" class="btn" id="act-share">Share</button>
+        <button type="button" class="btn" id="act-awake" aria-pressed="false" hidden>Keep screen on</button>
+      </div>
+    </div>
+    {% if lead %}<figure class="recipe-photo"><a href="{{ lead | relative_url }}"><img src="{{ lead | relative_url }}" alt="{{ leadcap | default: page.title | escape_once }}"></a></figure>{% endif %}
+  </header>
+
+  {% if two %}
+  {{ secs[0] }}
+  <div class="cook">
+    <aside class="ingredients"><div class="index-card"><h2 {{ secs[1] }}</div></aside>
+    <section class="method"><h2 {{ secs[2] }}</section>
+  </div>
+  {% if secs.size > 3 %}<div class="more">{% for s in secs offset:3 %}<h2 {{ s }}{% endfor %}</div>{% endif %}
+  {% else %}
+  <div class="more">{{ content }}</div>
+  {% endif %}
+
   {% assign used = site.holidays | where_exp: "h", "h.recipes contains page.slug" %}
   {% if used.size > 0 %}
-  <h2>Made for</h2>
-  <ul>{% assign used = used | sort: "date" | reverse %}{% for h in used %}{% assign parts = h.path | split: "/" %}{% assign hs = parts[1] %}<li><a href="{{ h.url | relative_url }}">{% include holiday-name.html slug=hs %} {{ parts | last | remove: ".md" }}</a></li>{% endfor %}</ul>
+  <section class="made-for">
+    <h2>Made for</h2>
+    <ul class="chips">{% assign used = used | sort: "date" | reverse %}{% for h in used %}{% assign parts = h.path | split: "/" %}{% assign hs = parts[1] %}<li><a href="{{ '/holidays/' | append: hs | append: '/' | relative_url }}#y{{ parts | last | remove: '.md' }}">{% include holiday-name.html slug=hs %} {{ parts | last | remove: ".md" }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if page.family and page.source %}
+  {% assign same = site.recipes | where: "source", page.source | sort_natural: "title" %}
+  {% if same.size > 1 %}
+  <section class="related">
+    <h2>More from {{ page.source | strip_html }}</h2>
+    <ul class="cards">{% for r in same %}{% unless r.url == page.url %}{% include recipe-item.html r=r %}{% endunless %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% endif %}
+
+  {% if page.category %}
+  {% assign rel = site.recipes | where: "category", page.category | sort_natural: "title" %}
+  {% if rel.size > 1 %}
+  <section class="related">
+    <h2>More {{ page.category }}</h2>
+    <ul class="cards">{% for r in rel %}{% unless r.url == page.url %}{% include recipe-item.html r=r %}{% endunless %}{% endfor %}</ul>
+  </section>
+  {% endif %}
   {% endif %}
 </article>

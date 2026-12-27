@@ -1,4 +1,14 @@
 {%- assign r = include.r -%}
+{%- assign thumb = nil -%}
+{%- if r.cover -%}{%- assign thumb = r.cover -%}
+{%- elsif r.photos.size > 0 -%}{%- assign rp = r.photos | first -%}{%- if rp.file -%}{%- assign thumb = rp.file -%}{%- else -%}{%- assign thumb = rp -%}{%- endif -%}{%- endif -%}
+{%- if include.search -%}
 {%- assign ing = r.content | split: 'id="instructions"' | first | split: 'id="procedure"' | first | append: '>' | strip_html -%}
 {%- capture hay %}{{ r.title }} {{ r.category }} {{ r.tags | join: " " }} {{ r.source | strip_html }} {{ r.description }} {{ ing }}{% endcapture -%}
-<li data-search="{{ hay | normalize_whitespace | downcase | escape_once }}"><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+{%- endif -%}
+<li class="card{% if thumb %} has-photo{% endif %}"{% if include.search %} data-search="{{ hay | normalize_whitespace | downcase | escape_once }}"{% endif %}><a href="{{ r.url | relative_url }}">
+  {%- if thumb %}<img src="{{ thumb | relative_url }}" alt="" loading="lazy">{% endif -%}
+  <span class="card-title">{{ r.title }}</span>
+  {%- if r.family and r.source %}<span class="card-from">from {{ r.source | strip_html }}</span>{% endif -%}
+  {%- if r.description %}<span class="card-desc">{{ r.description }}</span>{% endif -%}
+</a></li>

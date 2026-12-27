@@ -3,6 +3,7 @@ title: Broccoli, Cheese & Rice
 category: Sides
 added: 2026-12-27
 source: Mom-Mom
+family: true
 cook_time: About 1 hour 40 min
 tags: [broccoli, rice, casserole]
 ---

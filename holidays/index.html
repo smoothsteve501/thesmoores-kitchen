@@ -2,14 +2,26 @@
 layout: default
 title: Holidays
 ---
-<h1>Holidays</h1>
+<div class="page-head">
+  <h1>Holidays</h1>
+  <p class="lede">What we cooked, holiday by holiday and year by year.</p>
+</div>
+<ul class="hol-grid">
 {% for h in site.data.holidays %}
   {% capture prefix %}_holidays/{{ h.slug }}/{% endcapture %}
   {% assign years = site.holidays | where_exp: "d", "d.path contains prefix" | sort: "path" %}
-  <section class="hol">
-    <h2><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}">{{ h.name }}</a></h2>
-    {% if years.size > 0 %}
-      <ul class="years">{% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}<li><a href="{{ y.url | relative_url }}">{{ yr }}</a></li>{% endfor %}</ul>
+  {% assign keys = "|" %}
+  {% for y in years %}{% for s in y.recipes %}{% assign keys = keys | append: s | append: "|" %}{% endfor %}{% endfor %}
+  {% assign n = 0 %}
+  {% for r in site.recipes %}{% capture k %}|{{ r.slug }}|{% endcapture %}{% if keys contains k or r.holidays contains h.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+  <li class="hol-card"><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}" data-holiday="{{ h.slug }}">
+    <span class="hol-name">{{ h.name }}</span>
+    {% if h.when %}<span class="hol-when">{{ h.when }}</span>{% endif %}
+    {% if n > 0 or years.size > 0 %}
+    <span class="hol-count">{% if n > 0 %}{{ n }} {% if n == 1 %}recipe{% else %}recipes{% endif %}{% endif %}{% if n > 0 and years.size > 0 %} · {% endif %}{% for y in years %}{{ y.path | split: "/" | last | remove: ".md" }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+    {% else %}
+    <span class="hol-count none">Nothing logged yet</span>
     {% endif %}
-  </section>
+  </a></li>
 {% endfor %}
+</ul>

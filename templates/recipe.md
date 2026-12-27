@@ -7,6 +7,8 @@ aging:                     # optional, e.g. "2 weeks minimum"
 prep_time: 15 min
 cook_time: 30 min
 source: Where it came from (optional)
+family: true               # only when source is a family member or friend's name; delete otherwise
+cover: /assets/img/file.jpg  # optional lead photo; defaults to the first of photos:
 tags: [beef, weeknight]
 added: 2026-12-19
 ---
@@ -15,7 +17,7 @@ added: 2026-12-19
 
 - 1 lb ingredient
 
-## Steps
+## Instructions
 
 1. Step one.
 

@@ -4,14 +4,19 @@ layout: default
 {% assign slug = page.holiday %}
 {% capture hname %}{% include holiday-name.html slug=slug %}{% endcapture %}
 {% capture prefix %}_holidays/{{ slug }}/{% endcapture %}
-{% assign years = site.holidays | where_exp: "d", "d.path contains prefix" | sort: "path" %}
+{% assign years = site.holidays | where_exp: "d", "d.path contains prefix" | sort: "path" | reverse %}
+{% assign hinfo = site.data.holidays | where: "slug", slug | first %}
 <article class="holiday-hub">
-  <p class="crumbs"><a href="{{ '/holidays/' | relative_url }}">Holidays</a></p>
-  <h1>{{ hname }}</h1>
+  <div class="page-head">
+    <p class="crumbs"><a href="{{ '/holidays/' | relative_url }}">Holidays</a></p>
+    <h1>{{ hname }}</h1>
+    {% if hinfo.when %}<p class="lede">{{ hinfo.when }}</p>{% endif %}
+  </div>
 
+  <section class="block">
   <h2>Recipes &amp; Musings</h2>
   {% assign musing = content | strip %}
-  {% if musing != "" %}{{ content }}{% endif %}
+  {% if musing != "" %}<div class="prose">{{ content }}</div>{% endif %}
 
   {% assign keys = "|" %}
   {% for y in years %}{% for s in y.recipes %}{% assign keys = keys | append: s | append: "|" %}{% endfor %}{% endfor %}
@@ -21,19 +26,24 @@ layout: default
     {% if keys contains k or r.holidays contains slug %}{% assign hrecipes = hrecipes | push: r %}{% endif %}
   {% endfor %}
   {% if hrecipes.size > 0 %}
-    <ul class="list">{% assign hrecipes = hrecipes | sort_natural: "title" %}{% for r in hrecipes %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+    <ul class="cards">{% assign hrecipes = hrecipes | sort_natural: "title" %}{% for r in hrecipes %}{% include recipe-item.html r=r %}{% endfor %}</ul>
   {% elsif musing == "" %}
     <p class="empty">Nothing here yet.</p>
   {% endif %}
+  </section>
 
+  <section class="block">
   <h2>Time Capsule</h2>
   {% if years.size > 0 %}
+    <div class="capsule">
     {% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}
     <h3 id="y{{ yr }}">{{ yr }}</h3>
-    {{ y.content }}
+    <div class="prose">{{ y.content }}</div>
     {% include gallery.html photos=y.photos %}
     {% endfor %}
+    </div>
   {% else %}
     <p class="empty">No years yet.</p>
   {% endif %}
+  </section>
 </article>

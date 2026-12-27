@@ -3,6 +3,7 @@ title: Mom Porter's Sloppy Joes
 category: Mains
 added: 2026-12-27
 source: Mom Porter
+family: true
 tags: [beef, sandwiches]
 ---
 

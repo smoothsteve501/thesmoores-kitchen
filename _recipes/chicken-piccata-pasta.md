@@ -3,6 +3,7 @@ title: Chicken Piccata Pasta
 category: Mains
 added: 2026-12-27
 source: Jennifer
+family: true
 servings: 6
 tags: [chicken, pasta, lemon, capers]
 ---

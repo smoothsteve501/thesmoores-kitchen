@@ -8,6 +8,7 @@ source: Alton Brown's aged eggnog (the original version), ×4
 tags: [rum, bourbon, cognac, make-ahead, gifts]
 holidays: [thanksgiving, christmas]
 added: 2026-12-19
+cover: /assets/img/egg-nog/2025-labeled-bottles.jpg
 photos_2025:
   - file: /assets/img/egg-nog/2025-labeled-bottles.jpg
     caption: 2025 bottles with their stickers

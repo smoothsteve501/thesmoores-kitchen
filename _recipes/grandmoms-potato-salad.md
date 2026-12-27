@@ -3,6 +3,7 @@ title: Grandmom's Potato Salad
 category: Sides
 added: 2026-12-27
 source: Grandmom
+family: true
 tags: [potatoes, salad]
 ---
 

@@ -3,6 +3,7 @@ title: Granny's Crab Cakes
 category: Mains
 added: 2026-12-27
 source: Granny
+family: true
 cook_time: 15–20 min
 tags: [crab, seafood]
 ---

@@ -3,6 +3,7 @@ title: Squash Casserole
 category: Sides
 added: 2026-12-27
 source: Kait
+family: true
 servings: 6
 prep_time: 10 min
 cook_time: 25–30 min

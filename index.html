@@ -1,22 +1,78 @@
 ---
 layout: default
+main_class: home
 ---
-<figure class="hero"><img src="{{ '/assets/img/home.jpg' | relative_url }}" alt="Philadelphia skyline at night, seen from the Art Museum steps"></figure>
-
-<section class="home">
-  <p class="lede">{{ site.description }}</p>
-
-  <h2>Recipes</h2>
-  {% assign recent = site.recipes | sort: "added" | reverse | slice: 0, 8 | sort_natural: "title" %}
-  {% if recent.size > 0 %}
-  <ul class="list">{% for r in recent %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
-  <p><a href="{{ '/recipes/' | relative_url }}">All recipes →</a></p>
-  {% else %}<p class="empty">No recipes yet.</p>{% endif %}
-
-  <h2>Holidays</h2>
-  {% assign hols = site.holidays | sort: "date" | reverse %}
-  {% if hols.size > 0 %}
-  <ul class="list">{% for h in hols limit:6 %}{% assign parts = h.path | split: "/" %}{% assign hs = parts[1] %}<li><a href="{{ h.url | relative_url }}">{% include holiday-name.html slug=hs %} {{ parts | last | remove: ".md" }}</a></li>{% endfor %}</ul>
-  {% endif %}
-  <p><a href="{{ '/holidays/' | relative_url }}">All holidays →</a></p>
+{% assign all = site.recipes | sort_natural: "title" %}
+{% assign cats = all | map: "category" | compact | uniq | sort_natural %}
+<section class="hero">
+  <img src="{{ '/assets/img/home.jpg' | relative_url }}" alt="Philadelphia skyline at night, seen from the Art Museum steps" width="2000" height="1333" fetchpriority="high">
+  <div class="hero-text">
+    <div class="wrap">
+      <h1>{{ site.title }}</h1>
+      <p>{{ site.description }}</p>
+      {% if all.size > 0 %}
+      <form class="hero-search" action="{{ '/recipes/' | relative_url }}" method="get" role="search">
+        <label class="sr" for="hq">Search recipes</label>
+        <input type="search" id="hq" name="q" placeholder="Search {{ all.size }} recipes" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
 </section>
+
+<div class="wrap">
+  {% if all.size == 0 %}<p class="empty">No recipes yet.</p>{% endif %}
+
+  {% if cats.size > 0 %}
+  <section class="block">
+    <h2>Browse by category</h2>
+    <ul class="cats">
+      {% for c in cats %}{% assign inc = all | where: "category", c %}
+      <li><a href="{{ '/recipes/' | relative_url }}#{{ c | slugify }}">
+        <span class="cat-name">{{ c }}</span>
+        <span class="cat-n">{{ inc.size }} {% if inc.size == 1 %}recipe{% else %}recipes{% endif %}</span>
+        <span class="cat-eg">{% for r in inc limit:3 %}{{ r.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if inc.size > 3 %} and more{% endif %}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% assign pics = "" | split: "" %}
+  {% for r in all %}{% if r.cover or r.photos.size > 0 %}{% assign pics = pics | push: r %}{% endif %}{% endfor %}
+  {% if pics.size > 0 %}
+  <section class="block">
+    <h2>In pictures</h2>
+    <ul class="cards features">{% for r in pics %}{% include recipe-item.html r=r %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% assign fam = all | where: "family", true | sort_natural: "source" %}
+  {% if fam.size > 0 %}
+  <section class="block">
+    <h2>From family and friends</h2>
+    <ul class="cards">{% for r in fam %}{% include recipe-item.html r=r %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if all.size > 0 %}
+  <section class="block">
+    <h2>Every recipe, A to Z</h2>
+    <ul class="az">
+      {% assign last = "" %}
+      {% for r in all %}{% assign L = r.title | slice: 0 | upcase %}
+      {% if L != last %}<li class="letter" aria-hidden="true">{{ L }}</li>{% assign last = L %}{% endif %}
+      <li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="block">
+    <h2>Holidays</h2>
+    <ul class="chips">
+      {% for h in site.data.holidays %}<li><a href="{{ '/holidays/' | append: h.slug | append: '/' | relative_url }}" data-holiday="{{ h.slug }}">{{ h.name }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</div>
