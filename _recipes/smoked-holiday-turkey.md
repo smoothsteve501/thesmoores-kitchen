@@ -16,7 +16,7 @@ added: 2026-12-27
 ### Turkey
 - 1 (15 lb) whole turkey
 - Sweetwater Spice Classic Holiday Turkey Bath
-- Kosher salt, for the brine
+- Kosher salt, for the brine (see the instructions on the brine bottle)
 - Cattleman's Grill Ranchero Seasoning
 - 2 full sticks of butter, for under the skin
 
@@ -50,7 +50,7 @@ added: 2026-12-27
 ## Instructions
 
 1. **Spatchcock.** Set the turkey breast side down and cut out the backbone with kitchen shears. Loosen the skin from the meat, leaving it attached at the edges.
-2. **Brine.** Put the turkey in a large bucket with the Turkey Bath and 2 cups of water. Dissolve the kosher salt in 1 quart of cold water and add it, then add up to 1 gallon more water to cover. Keep the bird submerged and refrigerate about 1 hour per pound.
+2. **Brine.** Put the turkey in a large bucket with the Turkey Bath and 2 cups of water. Dissolve the kosher salt (amount per the brine bottle) in 1 quart of cold water and add it, then add up to 1 gallon more water to cover. Keep the bird submerged and refrigerate about 1 hour per pound.
 3. **Dry.** Pat the turkey dry and refrigerate it uncovered on a sheet pan for at least 2 hours.
 4. **Heat the smoker** to 275°F, set up for indirect cooking.
 5. **Inject.** Mix the injection ingredients and inject the turkey, moving the needle around to different spots.
