@@ -33,3 +33,7 @@ tags: [cookies, chocolate chip, oats, coconut, pecans]
 5. Stir in the flour mixture until just combined. Add the chocolate chips, oats, coconut and pecans.
 6. Drop ¼ cup of dough at a time onto an ungreased baking sheet.
 7. Bake for 17–19 minutes, until the edges are lightly browned. Rotate the sheets halfway through.
+
+## Notes
+
+- **Chocolate chips:** the only thing I've been doing differently the past few years is doing 4 oz milk chocolate chips and 4 oz mini semisweet chips.
