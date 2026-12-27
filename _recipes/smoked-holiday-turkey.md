@@ -63,6 +63,6 @@ added: 2026-12-27
 
 ## Tips
 
-- **Breast temperature:** the original directions pull the turkey at 155°F in the breast, but the same page's FAQ says poultry needs to clear 165°F, so 165°F is used here.
+- **Breast temperature:** the original directions pull the turkey at 155°F in the breast.
 - **Injection amount:** this is the full batch from [Bacon Wrapped Turkey Breast](/recipes/bacon-wrapped-turkey-breast/), which was written for a 4 lb breast.
 - **Skin getting too dark?** Tent it loosely with foil.
