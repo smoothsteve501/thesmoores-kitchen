@@ -22,7 +22,7 @@ photos:
 
 - 4 lb boneless turkey breast, skin on
 - 1½ lbs thick sliced bacon
-- 2 teaspoons Killer Hogs The AP Rub, divided
+- 2 teaspoons [AP Rub](/recipes/ap-rub/), divided
 
 ### Creole butter injection
 - 14 oz chicken broth

@@ -24,7 +24,7 @@ added: 2026-12-27
 - 14 oz chicken broth
 - 4 tablespoons butter, melted
 - 2 tablespoons hot sauce
-- ½ teaspoon Killer Hogs The AP Rub
+- ½ teaspoon [AP Rub](/recipes/ap-rub/)
 
 ### Mayo slather
 - 1 cup Duke's mayonnaise
