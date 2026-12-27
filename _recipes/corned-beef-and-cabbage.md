@@ -8,8 +8,10 @@ source: '<a href="https://www.atbbq.com/blogs/recipes/pastrami-vs-corned-beef">A
 tags: [corned beef, brisket, sous vide, cabbage, crock pot]
 holidays: [st-patricks-day]
 added: 2026-12-27
-cover: /assets/img/holidays/st-patricks-day/2026/crock-pot-veg.jpg
+cover: /assets/img/corned-beef-and-cabbage/sliced-with-cabbage-and-potatoes.jpg
 photos:
+  - file: /assets/img/corned-beef-and-cabbage/sliced-with-cabbage-and-potatoes.jpg
+    caption: Sliced corned beef with cabbage, potatoes and mustard sauce
   - file: /assets/img/holidays/st-patricks-day/2026/brisket-in-the-cure.jpg
     caption: Two briskets in the cure
   - file: /assets/img/holidays/st-patricks-day/2026/sous-vide-at-140.jpg
