@@ -28,7 +28,11 @@ layout: default
 
   <h2>Time Capsule</h2>
   {% if years.size > 0 %}
-    <ul class="years">{% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}<li><a href="{{ y.url | relative_url }}">{{ yr }}</a></li>{% endfor %}</ul>
+    {% for y in years %}{% assign yr = y.path | split: "/" | last | remove: ".md" %}
+    <h3 id="y{{ yr }}">{{ yr }}</h3>
+    {{ y.content }}
+    {% include gallery.html photos=y.photos %}
+    {% endfor %}
   {% else %}
     <p class="empty">No years yet.</p>
   {% endif %}

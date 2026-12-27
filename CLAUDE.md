@@ -20,7 +20,7 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
   add it there AND create `holidays/<slug>.md` (copy an existing one, change `holiday:` and `permalink:`).
 - Each holiday page (`/holidays/<slug>/`) shows **Recipes & Musings** (the body of `holidays/<slug>.md`,
   plus every recipe used in any of its years or with `holidays: [<slug>]` in its front matter) and a
-  **Time Capsule** listing each year file. Page titles ("Christmas 2026") are built from the folder and
+  **Time Capsule** showing each year as a heading with its text and photos under it (no link to click). Page titles ("Christmas 2026") are built from the folder and
   file name; no `title:` needed in year files.
 - Year files may be photo-only (just `date:` and `photos:`). Earlier years (before 2027) are mostly
   photo records; from 2027 the owner writes text for each holiday.
