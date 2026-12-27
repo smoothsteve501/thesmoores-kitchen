@@ -2,7 +2,7 @@
 title: Simple Tomato Sauce (Spaghetti Sauce)
 category: Sauces & Dressings
 added: 2026-12-27
-source: Mom
+source: Nana
 family: true
 tags: [pasta, tomato, sauce]
 ---
