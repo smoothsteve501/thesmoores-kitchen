@@ -7,6 +7,13 @@ cook_time: About 1½ hours
 source: '<a href="https://howtobbqright.com/2016/11/15/bacon-wrapped-turkey-breast/">Malcom Reed, HowToBBQRight</a>'
 tags: [turkey, bacon, smoked, injection]
 added: 2026-12-27
+photos:
+  - file: /assets/img/bacon-wrapped-turkey-breast/on-the-smoker.jpg
+    caption: On the smoker
+  - file: /assets/img/bacon-wrapped-turkey-breast/two-finished-breasts.jpg
+    caption: Two finished breasts
+  - file: /assets/img/bacon-wrapped-turkey-breast/with-brussels-sprouts-and-zucchini.jpg
+    caption: With Brussels sprouts and zucchini
 ---
 
 ## Ingredients
@@ -37,3 +44,7 @@ added: 2026-12-27
 
 - Leftovers make great turkey sandwiches.
 - The injection also goes in the [Smoked Holiday Turkey](/recipes/smoked-holiday-turkey/).
+
+## Photos
+
+{% include gallery.html photos=page.photos %}
