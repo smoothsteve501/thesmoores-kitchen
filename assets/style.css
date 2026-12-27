@@ -40,3 +40,9 @@ article h3 { font-size:1.05rem; margin:1.25rem 0 .25rem; font-family:system-ui, 
 article table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.95rem; }
 article th, article td { text-align:left; padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
 article th { font-family:system-ui, sans-serif; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+[hidden] { display:none !important; }
+.search label { display:block; font-family:system-ui, sans-serif; font-size:.9rem; color:var(--muted); }
+.search input { width:100%; margin-top:.25rem; padding:.6rem .75rem; font:inherit; color:var(--ink); background:#fff;
+  border:1px solid var(--muted); border-radius:6px; }
+.search input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.search .empty { min-height:1.6em; margin:.35rem 0 0; }

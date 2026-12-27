@@ -5,13 +5,23 @@ title: Recipes
 <h1>Recipes</h1>
 {% assign all = site.recipes | sort_natural: "title" %}
 {% if all.size == 0 %}<p class="empty">No recipes yet.</p>{% endif %}
+<form class="search" id="recipe-search" role="search" hidden>
+  <label for="q">Search recipes</label>
+  <input type="search" id="q" placeholder="Name, ingredient or person" autocomplete="off">
+  <p class="empty" id="search-status" role="status"></p>
+</form>
 {% assign cats = all | map: "category" | compact | uniq | sort_natural %}
 {% for c in cats %}
+<section class="cat">
   <h2>{{ c }}</h2>
-  <ul class="list">{% for r in all %}{% if r.category == c %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endif %}{% endfor %}</ul>
+  <ul class="list">{% for r in all %}{% if r.category == c %}{% include recipe-item.html r=r %}{% endif %}{% endfor %}</ul>
+</section>
 {% endfor %}
 {% assign uncat = all | where_exp: "r", "r.category == nil" %}
 {% if uncat.size > 0 %}
+<section class="cat">
   {% if cats.size > 0 %}<h2>Other</h2>{% endif %}
-  <ul class="list">{% for r in uncat %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  <ul class="list">{% for r in uncat %}{% include recipe-item.html r=r %}{% endfor %}</ul>
+</section>
 {% endif %}
+<script src="{{ '/assets/recipe-search.js' | relative_url }}"></script>

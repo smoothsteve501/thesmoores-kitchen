@@ -25,6 +25,8 @@ built by GitHub from the `main` branch). The owner messages Claude in plain Engl
 - Year files may be photo-only (just `date:` and `photos:`). Earlier years (before 2027) are mostly
   photo records; from 2027 the owner writes text for each holiday.
 - `category` groups the Recipes page. Reuse existing categories (check `_recipes/`) before inventing one.
+- The Recipes page has a search bar (`assets/recipe-search.js`). It covers title, category, tags, source,
+  description and everything above the `## Instructions` heading, so keep that heading name in recipes.
 - Set `added:` to today's date on new recipes (the home page lists newest first).
 
 ## How to handle requests
